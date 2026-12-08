@@ -1,0 +1,35 @@
+name: Deploy Project
+on: push
+jobs:
+    test:
+      runs-on: ubuntu-latest
+      steps:
+        - name: Get code
+          uses: actions/checkout@v7.0.1
+        - name: Install NodeJS
+          uses: actions/setup-node@latest
+          with: 
+            node-version: 18
+        - name: Print Hostname
+          run: echo "Hostname:" && hostname
+        - name: Install depencencies
+          run: npm ci
+        - name: Run Tests
+          run: npm test
+    deploy:
+      runs-on: ubuntu-latest
+      steps:
+        - name: Get code
+          uses: actions/checkout@v7.0.1
+        - name: Install NodeJS
+          uses: actions/setup-node@latest
+          with: 
+            node-version: 18
+        - name: Print Hostname
+          run: echo "Hostname:" && hostname
+        - name: Install depencencies
+          run: npm ci
+        - name: Build project
+          run: npm run Build
+        - name: Deploy
+          run: echo "Deploying..."
