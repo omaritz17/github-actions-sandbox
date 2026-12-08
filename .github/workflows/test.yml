@@ -8,9 +8,9 @@ jobs:
           uses: actions/checkout@v7.0.1
         - name: Install NodeJS
           uses: actions/setup-node@v3
-        - name: Print Hostname
           with: 
             node-version: 18
+        - name: Print Hostname
           run: echo "Hostname:" && hostname
         - name: Install depencencies
           run: npm ci
