@@ -1,4 +1,4 @@
-name: Output
+name: Output Information
 on: workflow_dispatch
 jobs:
     info: 
